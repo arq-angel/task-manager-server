@@ -16,8 +16,11 @@ app.get("/", (req, res) => {
   });
 });
 
-//  Task routes
-const taskRoutes = require("./routes/task.js");
+// Routes
+const authRoutes = require("./routes/auth.js");
+const taskRoutes = require("./routes/tasks.js");
+
+app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);
 
 // Connect to MongoDB + start server
